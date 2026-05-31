@@ -1,0 +1,3 @@
+
+#undef max
+#undef min

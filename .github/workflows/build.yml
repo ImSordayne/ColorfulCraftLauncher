@@ -1,0 +1,56 @@
+name: build
+
+on:
+  push:
+    branches: [main, "!main/docs"]
+
+jobs:
+  build-x86_64-windows:
+    runs-on: windows-latest
+    env: 
+      triplet: x64-windows-static
+      VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+      
+    steps:
+      - uses: actions/checkout@v6
+      - uses: TheMrMilchmann/setup-msvc-dev@v4.0.0
+        with:
+          arch: x64
+      
+      - name: Cache the libraries installed by vcpkg
+        id: cache-vcpkg
+        uses: actions/cache@v5
+        with:
+          path: |
+            ${{ github.workspace }}/build/vcpkg_installed
+
+          key: vcpkg-${{ runner.os }}-${{ env.triplet }}-${{ hashFiles('**/vcpkg.json', '**/*.vcpkg') }}
+          restore-keys: |
+            vcpkg-${{ runner.os }}-${{ env.triplet }}-
+      
+      - name: Generate CMake build cache
+        shell: cmd
+        run: |
+          cmake -S ${{ github.workspace }} -B ${{ github.workspace }}/build -G Ninja ^
+          -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" ^
+          -DVCPKG_TARGET_TRIPLET=${{ env.triplet }} ^
+          -DCCL_STATIC_RUNTIME=ON ^
+          -DCCL_Qt_UI=ON ^
+          -CCL_CURSEFORGE_APIKEY=${{ secrets.CURSEFORGE_APIKEY }}
+      - name: Windows x86_64 compilation
+        shell: cmd
+        run: |
+          cmake --build build
+          
+      - name: Install to temporary directory
+        shell: cmd
+        run: |
+          cmake --install ${{ github.workspace }}/build ${{ runner.temp }}/Install
+          
+      - name: Upload Windows x86_64 build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x86_64
+          path: ${{ runner.temp }}/Install
+          retention-days: 30
+ 

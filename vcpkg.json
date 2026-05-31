@@ -1,0 +1,19 @@
+{
+    "name":"colorful-craft-launcher",
+    "version":"0.0.1",
+    "builtin-baseline":"62159a45e18f3a9ac0548628dcaf74fcb60c6ff9",
+    "dependencies":[
+        "qtbase",
+        "qtsvg",
+        "qtnetworkauth",
+        "minizip-ng",
+        "openssl"
+    ],
+    "overrides": [
+        { "name": "qtbase", "version": "6.10.0" },
+        { "name": "qtsvg", "version": "6.10.0" },
+        { "name": "qtnetworkauth", "version": "6.10.0"},
+        { "name": "minizip-ng", "version": "4.1.0"},
+        { "name": "openssl", "version": "3.6.1" }
+    ]
+}

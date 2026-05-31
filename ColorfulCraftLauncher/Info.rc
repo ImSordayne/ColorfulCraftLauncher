@@ -1,0 +1,33 @@
+#include <windows.h>
+#include "Version.h"
+
+IDI_MAIN_ICON ICON "resources/icon/Logo.ico"
+
+VS_VERSION_INFO VERSIONINFO
+    FILEVERSION     VER_FILEVERSION
+    PRODUCTVERSION  VER_PRODUCTVERSION
+    FILEFLAGSMASK   0x3fL
+    FILEFLAGS       0x0L
+    FILEOS          VOS_NT
+    FILETYPE        VFT_APP
+    FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName",      "Sordayne"
+            VALUE "FileDescription",  "一个开源的第三方Minecraft启动器"
+            VALUE "LegalCopyright",   "版权所有 (C) 2026 Sordayne。保留所有权利。"
+            VALUE "InternalName",     "ColorfulCraftLauncher"
+            VALUE "OriginalFilename", "ColorfulCraftLauncher.exe"
+            VALUE "ProductName",      "ColorfulCraftLauncher"
+            VALUE "ProductVersion",   VER_PRODUCTVERSION_STR
+            VALUE "FileVersion",      VER_FILEVERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
